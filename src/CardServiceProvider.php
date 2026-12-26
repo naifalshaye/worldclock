@@ -2,19 +2,17 @@
 
 namespace Naif\WorldClock;
 
-use Laravel\Nova\Nova;
-use Laravel\Nova\Events\ServingNova;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Nova\Events\ServingNova;
+use Laravel\Nova\Nova;
 
 class CardServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         $this->app->booted(function () {
             $this->routes();
@@ -28,26 +26,25 @@ class CardServiceProvider extends ServiceProvider
 
     /**
      * Register the card's routes.
-     *
-     * @return void
      */
-    protected function routes()
+    protected function routes(): void
     {
         if ($this->app->routesAreCached()) {
             return;
         }
 
-        Route::middleware(['nova'])
-                ->prefix('nova-vendor/world-clock')
-                ->group(__DIR__.'/../routes/api.php');
+        // "nova:api" = config('nova.api_middleware'): the "nova" group plus Nova's
+        // Authenticate and Authorize (viewNova gate) middleware. The bare "nova"
+        // group does not authenticate since Nova 4.
+        Route::middleware(['nova:api'])
+            ->prefix('nova-vendor/world-clock')
+            ->group(__DIR__.'/../routes/api.php');
     }
 
     /**
      * Register any application services.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         //
     }

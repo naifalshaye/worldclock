@@ -1,22 +1,16 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Naif\WorldClock\Http\Controllers\ClockController;
+use Naif\WorldClock\Http\Controllers\WorldClockController;
 
 /*
 |--------------------------------------------------------------------------
 | Card API Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you may register API routes for your card. These routes
-| are loaded by the ServiceProvider of your card. You're free to add
-| as many additional routes to this file as your card may require.
+| These routes are loaded by the CardServiceProvider behind the "nova:api"
+| middleware group (authenticated Nova users that pass the viewNova gate).
 |
 */
 
-// Route::get('/endpoint', function (Request $request) {
-//     //
-// });
-
-Route::post('/get_times', 'Naif\WorldClock\Http\Controllers\WorldClockController@getTimes');
+Route::post('/get_times', [WorldClockController::class, 'getTimes']);
