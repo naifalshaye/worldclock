@@ -1,11 +1,5 @@
-import { library } from '@fortawesome/fontawesome-svg-core'
-import { faSun, faMoon } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import Card from './components/Card'
 
-library.add(faSun, faMoon)
-
-Nova.booting((Vue, router) => {
-    Vue.component('world-clock', require('./components/Card'));
-    Vue.component('font-awesome-icon', FontAwesomeIcon)
-
+Nova.booting((app, store) => {
+  app.component('world-clock', Card)
 })

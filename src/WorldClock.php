@@ -2,7 +2,6 @@
 
 namespace Naif\WorldClock;
 
-use Illuminate\Support\Carbon;
 use Laravel\Nova\Card;
 
 class WorldClock extends Card
@@ -24,23 +23,42 @@ class WorldClock extends Card
         return 'world-clock';
     }
 
-    public function timezones($timezones) {
-
+    /**
+     * Timezone identifiers to display, e.g. ['Asia/Tokyo', 'America/New_York'].
+     *
+     * @param  array<int, string>  $timezones
+     * @return $this
+     */
+    public function timezones($timezones)
+    {
         return $this->withMeta([
-            'timezones' => $timezones
+            'timezones' => $timezones,
         ]);
     }
 
-    public function timeFormat($timeFormat) {
-
+    /**
+     * PHP date() format used to render the time, default 'h:i:s'.
+     *
+     * @param  string  $timeFormat
+     * @return $this
+     */
+    public function timeFormat($timeFormat)
+    {
         return $this->withMeta([
-            'timeFormat' => $timeFormat
+            'timeFormat' => $timeFormat,
         ]);
     }
 
-    public function updatePeriod($ms = 1000) {
+    /**
+     * Refresh period in milliseconds (default and minimum: 1000).
+     *
+     * @param  int  $ms
+     * @return $this
+     */
+    public function updatePeriod($ms = 1000)
+    {
         return $this->withMeta([
-            'ms' => $ms
+            'ms' => $ms,
         ]);
     }
 }

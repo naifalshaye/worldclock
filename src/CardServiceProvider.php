@@ -20,7 +20,6 @@ class CardServiceProvider extends ServiceProvider
 
         Nova::serving(function (ServingNova $event) {
             Nova::script('world-clock', __DIR__.'/../dist/js/card.js');
-            Nova::style('world-clock', __DIR__.'/../dist/css/card.css');
         });
     }
 
