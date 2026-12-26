@@ -1,8 +1,4 @@
 # World Clock
-
-> **Not supported anymore.** This package is no longer maintained and will not receive updates.
-> It had only 23 installs in the past year, so it is no longer worth maintaining. Please use interaction-design-foundation/nova-worldclock-card instead.
-
 A Laravel Nova card to display world clock
 
 ## Installation:
